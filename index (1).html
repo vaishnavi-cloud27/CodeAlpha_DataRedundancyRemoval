@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeAlpha — Data Redundancy Removal System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- BG EFFECT -->
+<div class="bg-effect"></div>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">CodeAlpha <strong>Cloud</strong></span>
+    </div>
+    <span class="header-badge">Data Redundancy Removal System</span>
+  </div>
+</header>
+
+<!-- ========== MAIN ========== -->
+<main class="main">
+
+  <!-- ===== STATS CARDS ===== -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon green">📦</div>
+      <div class="stat-info">
+        <span class="stat-number" id="totalCount">0</span>
+        <span class="stat-label">Total Entries</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">✅</div>
+      <div class="stat-info">
+        <span class="stat-number" id="uniqueCount">0</span>
+        <span class="stat-label">Unique Data</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon red">🔁</div>
+      <div class="stat-info">
+        <span class="stat-number" id="dupCount">0</span>
+        <span class="stat-label">Duplicates Blocked</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange">🛡️</div>
+      <div class="stat-info">
+        <span class="stat-number" id="accuracyCount">100%</span>
+        <span class="stat-label">DB Accuracy</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TWO COLUMN LAYOUT ===== -->
+  <div class="content-grid">
+
+    <!-- LEFT: INPUT PANEL -->
+    <div class="panel input-panel">
+      <h2 class="panel-title"><span>📝</span> Add New Data</h2>
+
+      <div class="form-group">
+        <label>Entry Name</label>
+        <input type="text" id="entryName" class="input-field" placeholder="e.g. John Doe"/>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="entryEmail" class="input-field" placeholder="e.g. john@email.com"/>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select id="entryCategory" class="input-field">
+          <option value="User">👤 User</option>
+          <option value="Product">📦 Product</option>
+          <option value="Order">🛒 Order</option>
+          <option value="Customer">🤝 Customer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="entryDesc" class="input-field" rows="2" placeholder="Optional description..."></textarea>
+      </div>
+
+      <button class="btn-add" onclick="addEntry()">
+        <span class="btn-icon">+</span> Add to Database
+      </button>
+
+      <!-- VALIDATION RESULT BOX -->
+      <div class="result-box hidden" id="resultBox">
+        <div class="result-icon" id="resultIcon"></div>
+        <div class="result-text" id="resultText"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: DATABASE TABLE -->
+    <div class="panel table-panel">
+      <div class="table-header">
+        <h2 class="panel-title"><span>🗄️</span> Cloud Database</h2>
+        <div class="table-actions">
+          <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search..." oninput="searchData()"/>
+          <button class="btn-clear" onclick="clearAll()">🗑️ Clear All</button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🗄️</div>
+          <p>No data yet.<br/>Add entries from the left panel!</p>
+        </div>
+      </div>
+
+      <!-- ACTIVITY LOG -->
+      <div class="log-section">
+        <h3 class="log-title">📋 Activity Log</h3>
+        <div class="log-list" id="logList">
+          <p class="log-empty">No activity yet...</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
